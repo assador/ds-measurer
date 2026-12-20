@@ -2,8 +2,6 @@ name: Build AppImages
 
 on:
   push:
-    branches:
-      - main
     tags:
       - 'v*'
   workflow_dispatch:
@@ -122,6 +120,6 @@ jobs:
       - name: Upload Rolling Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: "Latest Build"
+          tag_name: ${{ github.ref_name }}
+          name: "ds-measurer ${{ github.ref_name }}"
           files: ds-measurer-${{ matrix.name }}-x86_64.AppImage

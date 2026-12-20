@@ -13,6 +13,8 @@ enum class TextAlignV : std::uint8_t { Top, Baseline, Middle, Bottom };
 enum class Mode : std::uint8_t { Measurements, Guides, ColorPicks };
 enum class SwitchAction : std::uint8_t { On, Off, Toggle };
 
+enum class ColorFormat : std::uint8_t { RGB, HSL, HEX };
+
 struct Color {
 	double r = 0.0;
 	double g = 0.0;

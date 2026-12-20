@@ -1,5 +1,5 @@
 # ds-measurer
-**v2.0.1** | [Русская версия](README.ru.md) | [Mail](mailto:assador@gmail.com) | [Donate](https://boosty.to/assador/donate)
+**v2.1.0** | [Русская версия](README.ru.md) | [Mail](mailto:assador@gmail.com) | [Donate](https://boosty.to/assador/donate)
 
 `ds-measurer` is an on-screen measurement tool that comes bundled with region screenshotting and a color picker. The program is very useful, mostly as a helper for poor frontend developers and markup layout engineers, but not limited to them. Free software, AGPLv3. AppImage builds are available (x86_64/Linux/Wayland, [description below](#code-and-builds)).
 
@@ -45,6 +45,14 @@ Features include color scheme support with hotkey switching, selection from the�
     You can take a screenshot right while measuring with LMB held down, or while dragging a measurement with RMB held down. You can screenshot both a newly created measurement and a selected saved one.    
 
 ![](https://raw.githubusercontent.com/assador/ds-measurer/refs/heads/main/docs/screenshots/screenshot_2.png)
+
+6. **<span id="cli">CLI</span> mode**. And since this whole thing just keeps going, I’ve added a CLI mode as well.
+    
+    When launched without any arguments, `ds-measurer` works as described above, in its regular GUI mode.
+    
+    When launched with command-line arguments, the GUI tools — the measuring tool, screenshot tool, and color picker — are not started. Instead, the program works as a color converter.
+    
+    Run `ds-measurer --help` to see the available options.
 
 ## Tech Stack
 

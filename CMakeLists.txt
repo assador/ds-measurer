@@ -14,6 +14,7 @@ pkg_check_modules(LAYER_SHELL REQUIRED gtk4-layer-shell-0)
 find_package(yaml-cpp REQUIRED)
 
 set(SOURCES
+	src/cli/cli.cpp
 	src/config/config.cpp
 	src/core/app.cpp
 	src/core/color_pick.cpp
