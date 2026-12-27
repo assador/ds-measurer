@@ -24,21 +24,21 @@ void print_help() {
 	;
 }
 
-bool parse_format(std::string_view value, ColorFormat& format) {
+bool parse_format(std::string_view value, colors::Format& format) {
 	if (value == "rgb") {
-		format = ColorFormat::RGB;
+		format = colors::Format::RGB;
 	} else if (value == "hsl") {
-		format = ColorFormat::HSL;
+		format = colors::Format::HSL;
 	} else if (value == "hex") {
-		format = ColorFormat::HEX;
+		format = colors::Format::HEX;
 	} else {
 		return false;
 	}
 	return true;
 }
 
-std::string format_hsl(const Color& color) {
-	const ColorHSLA hsl = rgb_to_hsl(color);
+std::string format_hsl(const colors::RGBA& color) {
+	const colors::HSLA hsl = colors::rgb_to_hsl(color);
 
 	auto fmt_num = [](double value) {
 		std::string result = std::format("{:.3f}", value);
@@ -92,7 +92,7 @@ bool convert_rgb_to_hsl(const std::string& line, std::string& result) {
 		return false;
 	}
 
-	Color color {
+	colors::RGBA color {
 		.r = r / 255.0,
 		.g = g / 255.0,
 		.b = b / 255.0
@@ -151,8 +151,8 @@ int run_cli(int argc, char** argv) {
 
 	// Currently implemented conversion
 	if (
-		options.from != ColorFormat::RGB ||
-		options.to != ColorFormat::HSL
+		options.from != colors::Format::RGB ||
+		options.to != colors::Format::HSL
 	) {
 		std::cerr << "Conversion is not implemented yet.\n";
 		return 2;

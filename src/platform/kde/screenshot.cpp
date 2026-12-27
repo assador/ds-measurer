@@ -148,13 +148,13 @@ GdkTexture* get_region_texture(GtkWindow* /*window*/, int x, int y, int width, i
 	return texture;
 }
 
-std::optional<Color> get_pixel_color(GtkWindow* /*window*/, int x, int y) {
+std::optional<colors::RGBA> get_pixel_color(GtkWindow* /*window*/, int x, int y) {
 	auto frame = capture_region_raw(x, y, 1, 1);
 	if (!frame || frame->pixels.size() < 4) return std::nullopt;
 
 	const uint8_t* p = frame->pixels.data();
 
-	Color color;
+	colors::RGBA color;
 	color.b = p[0] / 255.0;
 	color.g = p[1] / 255.0;
 	color.r = p[2] / 255.0;
@@ -169,7 +169,7 @@ std::optional<Color> get_pixel_color(GtkWindow* /*window*/, int x, int y) {
 
 namespace platform::kde {
 
-std::optional<Color> get_pixel_color(GtkWindow*, int, int) { return std::nullopt; }
+std::optional<colors::RGBA> get_pixel_color(GtkWindow*, int, int) { return std::nullopt; }
 GdkTexture* get_region_texture(GtkWindow*, int, int, int, int) { return nullptr; }
 
 } // namespace platform::kde

@@ -139,8 +139,8 @@ bool Config::load_from_file(const std::string& filepath) {
 				if (kc != 0) theme_names[kc] = node.first.as<std::string>();
 			}
 		}
-		auto parse_color = [](const YAML::Node& node) -> Color {
-			return Color{
+		auto parse_color = [](const YAML::Node& node) -> colors::RGBA {
+			return colors::RGBA{
 				.r = node["r"].as<double>(),
 				.g = node["g"].as<double>(),
 				.b = node["b"].as<double>(),

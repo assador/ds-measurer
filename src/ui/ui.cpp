@@ -54,7 +54,7 @@ void draw_cursor(
 	const Cursor& c,
 	int screen_w,
 	int screen_h,
-	const Color& color
+	const colors::RGBA& color
 ) {
 	if (!c.show) return;
 
@@ -79,7 +79,7 @@ void draw_grid(
 	cairo_t* cr,
 	const Grid& g,
 	int x, int y, int w, int h,
-	const Color& color
+	const colors::RGBA& color
 ) {
 	if (!g.rule.show || w <= 0 || h <= 0) return;
 

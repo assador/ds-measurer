@@ -3,15 +3,15 @@
 namespace platform {
 
 namespace kde {
-	std::optional<Color> get_pixel_color(GtkWindow*, int, int);
+	std::optional<colors::RGBA> get_pixel_color(GtkWindow*, int, int);
 	GdkTexture* get_region_texture(GtkWindow*, int, int, int, int);
 }
 namespace wayland {
-	std::optional<Color> get_pixel_color(GtkWindow*, int, int);
+	std::optional<colors::RGBA> get_pixel_color(GtkWindow*, int, int);
 	GdkTexture* get_region_texture(GtkWindow*, int, int, int, int);
 }
 
-std::optional<Color> get_pixel_color(GtkWindow* window, int x, int y) {
+std::optional<colors::RGBA> get_pixel_color(GtkWindow* window, int x, int y) {
 #if defined(HAS_KDE_SCREENSHOT)
 	if (auto res = kde::get_pixel_color(window, x, y)) return res;
 #endif

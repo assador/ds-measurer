@@ -1,13 +1,13 @@
 #pragma once
 
-#include "core/types.hpp"
+#include "core/color.hpp"
 
 struct CliOptions {
 	std::string input_file;
 	std::string output_file;
 
-	ColorFormat from = ColorFormat::RGB;
-	ColorFormat to = ColorFormat::HSL;
+	colors::Format from = colors::Format::RGB;
+	colors::Format to = colors::Format::HSL;
 };
 
 int run_cli(int argc, char** argv);

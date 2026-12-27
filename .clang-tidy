@@ -1,4 +1,5 @@
 HeaderFilterRegex: '.*/src/.*'
+ExcludeHeaderFilterRegex: '.*/src/vendor/.*'
 WarningsAsErrors: ''
 
 Checks: '

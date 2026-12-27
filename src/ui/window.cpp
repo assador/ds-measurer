@@ -414,10 +414,10 @@ void setup_main_window(
 		ScopedOverlayHider hider(GTK_WINDOW(window), &state);
 		return platform::get_pixel_color(GTK_WINDOW(window), x, y);
 	};
-	state.request_color_to_clipboard = [window, &state](Color& color) {
+	state.request_color_to_clipboard = [window, &state](colors::RGBA& color) {
 		GdkDisplay* display = gdk_display_get_default();
 		GdkClipboard* clipboard = gdk_display_get_clipboard(display);
-		gdk_clipboard_set_text(clipboard, utils::color_to_fmt_str(color).c_str());
+		gdk_clipboard_set_text(clipboard, colors::color_to_fmt_str(color).c_str());
 	};
 
 	gtk_window_set_child(GTK_WINDOW(window), drawing_area);

@@ -299,12 +299,12 @@ GdkTexture* get_region_texture(GtkWindow* window, int x, int y, int width, int h
 	return texture;
 }
 
-std::optional<Color> get_pixel_color(GtkWindow* window, int x, int y) {
+std::optional<colors::RGBA> get_pixel_color(GtkWindow* window, int x, int y) {
 	auto frame = capture_region_raw(window, x, y, 1, 1);
 	if (!frame || frame->pixels.empty()) return std::nullopt;
 
 	const auto* p = frame->pixels.data();
-	Color color;
+	colors::RGBA color;
 
 	if (frame->format == WL_SHM_FORMAT_ARGB8888 || frame->format == WL_SHM_FORMAT_XRGB8888) {
 		color.b = p[0] / 255.0;

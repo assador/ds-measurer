@@ -63,13 +63,13 @@ struct AppState {
 		auto r = m->normalized_rect(true);
 		if (request_screenshot) request_screenshot(r.x, r.y, r.w, r.h);
 	}
-	std::function<std::optional<Color>(int x, int y)> request_get_pixel_color;
-	[[nodiscard]] std::optional<Color> get_pixel_color(int x, int y) const {
+	std::function<std::optional<colors::RGBA>(int x, int y)> request_get_pixel_color;
+	[[nodiscard]] std::optional<colors::RGBA> get_pixel_color(int x, int y) const {
 		if (request_get_pixel_color) return request_get_pixel_color(x, y);
 		return std::nullopt;
 	}
-	std::function<void(Color& color)> request_color_to_clipboard;
-	void color_to_clipboard(Color& color) const {
+	std::function<void(colors::RGBA& color)> request_color_to_clipboard;
+	void color_to_clipboard(colors::RGBA& color) const {
 		if (request_color_to_clipboard) request_color_to_clipboard(color);
 	}
 

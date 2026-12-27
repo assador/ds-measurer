@@ -20,13 +20,13 @@ void draw_cursor(
 	const Cursor& c,
 	int screen_w,
 	int screen_h,
-	const Color& color
+	const colors::RGBA& color
 );
 void draw_grid(
 	cairo_t* cr,
 	const Grid& g,
 	int x, int y, int w, int h,
-	const Color& color
+	const colors::RGBA& color
 );
 
 void draw_guide(
@@ -48,7 +48,7 @@ inline double coord_to_pixel(double coord) {
 	return coord + 0.5;
 }
 
-inline void set_cairo_color(cairo_t* cr, const Color& color) {
+inline void set_cairo_color(cairo_t* cr, const colors::RGBA& color) {
 	cairo_set_source_rgba(cr, color.r, color.g, color.b, color.a);
 }
 
